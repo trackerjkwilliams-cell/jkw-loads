@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JKW Truck Load Tracker</title>
+  <meta name="theme-color" content="#0B2554">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JKW Loads">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B2554; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+    #fallback { display: none; position: fixed; inset: 0; color: #fff; font: 18px/1.4 system-ui, sans-serif;
+                align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 24px; }
+    #fallback a { margin-top: 16px; background: #F5C518; color: #0B2554; padding: 14px 28px;
+                  border-radius: 10px; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!--
+    ============================================================
+    PASTE YOUR APPS SCRIPT WEB APP URL BELOW (the one ending /exec)
+    ============================================================
+  -->
+  <script>
+    const TRACKER_URL = "https://script.google.com/macros/s/AKfycbwQTwUVIxv9Cyhbjxt8oJ--h5VzTu5ePs8HL6Acun1WtN6PtEofpcA09qYqwHo3PDGvdA/exec";
+  </script>
+
+  <iframe id="app" title="JKW Truck Load Tracker"
+          allow="geolocation; camera; clipboard-write"></iframe>
+
+  <div id="fallback">
+    <div>If the tracker hasn't loaded, tap below.</div>
+    <a id="openLink" href="#">Open Tracker</a>
+  </div>
+
+  <script>
+    document.getElementById("app").src = TRACKER_URL;
+    document.getElementById("openLink").href = TRACKER_URL;
+
+    // Show a fallback button if the tracker doesn't load (e.g. no signal on site)
+    let loaded = false;
+    document.getElementById("app").addEventListener("load", () => { loaded = true; });
+    setTimeout(() => { if (!loaded) document.getElementById("fallback").style.display = "flex"; }, 15000);
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
